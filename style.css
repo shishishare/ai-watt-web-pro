@@ -217,3 +217,136 @@ body:not(.loginMode) #message{
 body:not(.loginMode) .environment{
   margin:8px auto 10px;
 }
+
+
+/* V2.0.6 — complete light theme system + clearer login backdrop */
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#edf2f9;
+  --panel:#ffffff;
+  --panel-2:#f4f7fc;
+  --text:#1b2940;
+  --muted:#64748b;
+  --line:#d7e0ed;
+  --accent:#4778e8;
+  --glow:#8065df;
+  --cyan:#168da8;
+  --surface-shadow:0 12px 32px rgba(36,57,91,.09);
+}
+:root[data-theme=light] body:not(.loginMode){
+  background:radial-gradient(ellipse at 12% -8%,rgba(85,125,210,.10),transparent 40%),
+             radial-gradient(ellipse at 95% 12%,rgba(137,111,211,.08),transparent 36%),var(--bg);
+  color:var(--text);
+}
+:root[data-theme=light] body:not(.loginMode)>main>header{
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 5px 22px rgba(38,57,91,.08);
+  backdrop-filter:blur(14px);
+}
+:root[data-theme=light] body:not(.loginMode) header .slogan{color:#334a70}
+:root[data-theme=light] body:not(.loginMode) header .slogan small{color:#7b8ba5}
+:root[data-theme=light] body:not(.loginMode) header .sloganHuman{color:#b77925}
+:root[data-theme=light] body:not(.loginMode) header .sloganAI{color:#6553bd}
+:root[data-theme=light] body:not(.loginMode) header #theme,
+:root[data-theme=light] body:not(.loginMode) header #logout{
+  background:#f5f7fc;color:#263752;border:1px solid #d7e0ed;
+}
+:root[data-theme=light] body:not(.loginMode) .rail{
+  background:linear-gradient(180deg,#f8faff,#edf2f9);
+  border-right:1px solid #d8e1ef;
+  box-shadow:5px 0 22px rgba(44,64,98,.045);
+}
+:root[data-theme=light] body:not(.loginMode) .railTitle{color:#7183a0}
+:root[data-theme=light] body:not(.loginMode) .railTitle span{color:#4778e8}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button{
+  background:linear-gradient(145deg,#ffffff,#f2f6fc);
+  border:1px solid #d8e1ef;
+  color:#243650;
+  box-shadow:0 3px 10px rgba(45,67,105,.045);
+}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button small{color:#71829d}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button progress{background:#dfe7f2}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button:hover{
+  background:linear-gradient(135deg,#edf3ff,#f6f2ff);
+  border-color:#9bb5ed;
+  box-shadow:0 5px 16px rgba(67,111,207,.10);
+}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button[aria-current=true]{
+  background:linear-gradient(115deg,#e5efff,#f0ebff);
+  color:#244477;
+  border-color:#7198ed;
+  box-shadow:inset 3px 0 #5687ed,0 6px 18px rgba(67,111,207,.10);
+}
+:root[data-theme=light] body:not(.loginMode) .rail #pipeline button[aria-current=true] small{color:#526f9f}
+:root[data-theme=light] body:not(.loginMode) .railFoot{color:#71829d;border-color:#d8e1ef}
+:root[data-theme=light] body:not(.loginMode) .workarea{background:transparent}
+:root[data-theme=light] body:not(.loginMode) #module{
+  background:linear-gradient(145deg,#fff,#fbfcff);
+  border-color:#d9e2ef;
+  box-shadow:0 12px 34px rgba(36,57,91,.075);
+}
+:root[data-theme=light] body:not(.loginMode) #module section,
+:root[data-theme=light] body:not(.loginMode) #module details{
+  background:#f7f9fd;
+  border-color:#dce4f0;
+  color:#263650;
+}
+:root[data-theme=light] body:not(.loginMode) #module input,
+:root[data-theme=light] body:not(.loginMode) #module select,
+:root[data-theme=light] body:not(.loginMode) #module textarea{
+  background:#fff;
+  color:#24344d;
+  border-color:#cbd7e8;
+  box-shadow:inset 0 1px 2px rgba(30,52,86,.025);
+}
+:root[data-theme=light] body:not(.loginMode) #module input::placeholder,
+:root[data-theme=light] body:not(.loginMode) #module textarea::placeholder{color:#8998ad}
+:root[data-theme=light] body:not(.loginMode) #module button{
+  color:#344968;
+  background:linear-gradient(180deg,#fff,#f1f5fb);
+  border-color:#cbd7e8;
+}
+:root[data-theme=light] body:not(.loginMode) #module button:hover:not(:disabled){
+  color:#24477e;
+  background:linear-gradient(180deg,#f3f7ff,#eaf1ff);
+  border-color:#91ace2;
+}
+:root[data-theme=light] body:not(.loginMode) #module #prodStart,
+:root[data-theme=light] body:not(.loginMode) #module #autoShots,
+:root[data-theme=light] body:not(.loginMode) #module #optimizeAI,
+:root[data-theme=light] body:not(.loginMode) #module #voiceASR{
+  color:#fff;background:linear-gradient(110deg,#347de9,#795be0);border:0;
+}
+:root[data-theme=light] body:not(.loginMode) #module table{
+  color:#263650;border-color:#d9e2ef;
+}
+:root[data-theme=light] body:not(.loginMode) #module th{
+  color:#405675;background:#e8eef7;border-color:#d5deeb;
+}
+:root[data-theme=light] body:not(.loginMode) #module td{
+  color:#334761;border-color:#e0e7f1;
+}
+:root[data-theme=light] body:not(.loginMode) #module .muted,
+:root[data-theme=light] body:not(.loginMode) #module small{color:#71819a}
+:root[data-theme=light] body:not(.loginMode) .environment{
+  background:#fff;border-color:#d9e2ef;box-shadow:0 6px 20px rgba(36,57,91,.05);
+}
+:root[data-theme=light] body:not(.loginMode) #message{color:#4778e8}
+
+/* Keep waveform / preview canvases intentionally dark for signal visibility. */
+:root[data-theme=light] body:not(.loginMode) #voiceWave,
+:root[data-theme=light] body:not(.loginMode) #musicScroll{background:#152234}
+
+/* Login background should remain visible through a restrained glass panel. */
+body.loginMode #login{
+  background:linear-gradient(145deg,rgba(25,39,62,.46),rgba(19,31,51,.38));
+  border-color:rgba(211,225,255,.27);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  box-shadow:0 20px 64px rgba(0,0,0,.22);
+}
+body.loginMode #loginBackdrop:after{
+  background:linear-gradient(90deg,rgba(5,10,20,.12),rgba(5,10,20,.30) 48%,rgba(5,10,20,.48)),
+             linear-gradient(0deg,rgba(5,10,20,.30),transparent 42%,rgba(5,10,20,.10));
+}
