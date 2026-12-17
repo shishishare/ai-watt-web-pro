@@ -350,3 +350,108 @@ body.loginMode #loginBackdrop:after{
   background:linear-gradient(90deg,rgba(5,10,20,.12),rgba(5,10,20,.30) 48%,rgba(5,10,20,.48)),
              linear-gradient(0deg,rgba(5,10,20,.30),transparent 42%,rgba(5,10,20,.10));
 }
+
+
+/* V2.0.7 — coordinated dual-theme visual system (light-theme contrast pass) */
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button{
+  background:linear-gradient(145deg,#ffffff 0%,#f2f6fd 100%) !important;
+  color:#263852 !important;
+  border:1px solid #d5dfed !important;
+  box-shadow:0 3px 12px rgba(36,58,94,.055) !important;
+}
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button small{
+  color:#71829d !important;
+}
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button[aria-current="true"]{
+  background:linear-gradient(115deg,#e6efff 0%,#f1edff 100%) !important;
+  color:#244477 !important;
+  border-color:#7899e8 !important;
+  box-shadow:inset 3px 0 #5687ed,0 6px 18px rgba(67,111,207,.11) !important;
+}
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button[aria-current="true"] small{
+  color:#536f9c !important;
+}
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button:hover:not(:disabled){
+  background:linear-gradient(135deg,#edf3ff,#f7f3ff) !important;
+  border-color:#9bb5ed !important;
+}
+:root[data-theme="light"] body:not(.loginMode) .rail #pipeline button progress{
+  background:#dfe7f2 !important;
+  accent-color:#527fe3;
+}
+:root[data-theme="light"] body:not(.loginMode) #module button{
+  background:linear-gradient(180deg,#ffffff,#f1f5fb) !important;
+  color:#344968 !important;
+  border:1px solid #cbd7e8 !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module button:hover:not(:disabled){
+  background:linear-gradient(180deg,#f4f7ff,#eaf1ff) !important;
+  color:#24477e !important;
+  border-color:#91ace2 !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module #prodStart,
+:root[data-theme="light"] body:not(.loginMode) #module #autoShots,
+:root[data-theme="light"] body:not(.loginMode) #module #optimizeAI,
+:root[data-theme="light"] body:not(.loginMode) #module #voiceASR,
+:root[data-theme="light"] body:not(.loginMode) #module #voiceRecognize,
+:root[data-theme="light"] body:not(.loginMode) #module #submit{
+  background:linear-gradient(110deg,#347de9,#795be0) !important;
+  color:#ffffff !important;
+  border-color:transparent !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module table,
+:root[data-theme="light"] body:not(.loginMode) #module th,
+:root[data-theme="light"] body:not(.loginMode) #module td{
+  color:#2c405e !important;
+  border-color:#d8e1ed !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module th{
+  background:#e8eef7 !important;
+  color:#405675 !important;
+  font-weight:700;
+}
+:root[data-theme="light"] body:not(.loginMode) #module td{
+  background:#ffffff;
+}
+:root[data-theme="light"] body:not(.loginMode) #module tr:nth-child(even) td{
+  background:#f7f9fd;
+}
+:root[data-theme="light"] body:not(.loginMode) #module label,
+:root[data-theme="light"] body:not(.loginMode) #module summary,
+:root[data-theme="light"] body:not(.loginMode) #module strong,
+:root[data-theme="light"] body:not(.loginMode) #module h2,
+:root[data-theme="light"] body:not(.loginMode) #module h3{
+  color:#243650;
+}
+:root[data-theme="light"] body:not(.loginMode) #module .muted,
+:root[data-theme="light"] body:not(.loginMode) #module small,
+:root[data-theme="light"] body:not(.loginMode) #module .eyebrow{
+  color:#71819a;
+}
+:root[data-theme="light"] body:not(.loginMode) #module input,
+:root[data-theme="light"] body:not(.loginMode) #module select,
+:root[data-theme="light"] body:not(.loginMode) #module textarea{
+  background:#ffffff !important;
+  color:#24344d !important;
+  border-color:#cbd7e8 !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module input:focus,
+:root[data-theme="light"] body:not(.loginMode) #module select:focus,
+:root[data-theme="light"] body:not(.loginMode) #module textarea:focus{
+  border-color:#6f93e6 !important;
+  box-shadow:0 0 0 3px rgba(71,120,232,.12) !important;
+}
+:root[data-theme="light"] body:not(.loginMode) #module .studioHero,
+:root[data-theme="light"] body:not(.loginMode) #module .runBoard,
+:root[data-theme="light"] body:not(.loginMode) #module .queue span,
+:root[data-theme="light"] body:not(.loginMode) #module .runMetrics>div{
+  color:#2b405f;
+  border-color:#d8e1ed;
+}
+:root[data-theme="light"] body:not(.loginMode) #module .runRing:before{background:#fff}
+/* Signal canvases and waveforms intentionally retain a dark technical surface. */
+:root[data-theme="light"] body:not(.loginMode) #voiceWave,
+:root[data-theme="light"] body:not(.loginMode) #musicScroll,
+:root[data-theme="light"] body:not(.loginMode) #musicWave{
+  background:#152234 !important;
+}
