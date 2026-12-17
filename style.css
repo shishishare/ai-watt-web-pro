@@ -1134,3 +1134,31 @@ body:not(.loginMode) header.wattHeader:not(.authenticated){grid-template-columns
 :root[data-theme="light"] body.loginMode>main>header.wattHeader{background:rgba(245,248,255,.96)}
 body.loginMode>main>header.wattHeader .brand h1{color:#f3f6ff}
 body.loginMode>main>header.wattHeader .brand small{color:#b8c7e5}
+
+
+/* V2.1.5 — keep the login artwork above the page canvas and below the UI */
+body.loginMode #loginBackdrop{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  overflow:hidden;
+  pointer-events:none;
+}
+body.loginMode>main{
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+}
+body.loginMode #loginBackdrop>div{
+  position:absolute;
+  inset:0;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center center;
+  will-change:opacity;
+}
+body.loginMode #loginBackdrop:after{
+  z-index:2;
+  pointer-events:none;
+}
