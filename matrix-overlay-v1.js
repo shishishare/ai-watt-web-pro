@@ -19,7 +19,7 @@
     const panel=$('matrixPanel');if(!panel||$('overlayManager'))return;
     const box=document.createElement('section');box.id='overlayManager';box.className='overlayManager';
     box.innerHTML='<h3>云端透明包装素材库</h3><p id="overlayLibraryStatus" role="status">点击刷新读取阿里云 OSS 素材。</p><div class="voiceTools"><label>素材分类<select id="overlayCategory"><option>01-品牌LOGO</option><option>02-动态文字包装</option><option>03-产品展示包装</option><option>04-促销活动包装</option><option>05-装饰特效包装</option><option>06-通用视频包装</option></select></label><label>上传透明包装素材<input id="overlayUpload" type="file" accept=".mov,.webm,.mp4,.m4v,.png,.webp,.gif"></label><button id="overlayRefresh" type="button">刷新云端素材</button></div><div id="overlayCloudItems"></div>';
-    panel.insertBefore(box,panel.firstChild);
+    const host=$('overlayManagerHost');if(host)host.append(box);else panel.insertBefore(box,panel.firstChild);
     $('overlayRefresh').onclick=refreshCloud;
     $('overlayUpload').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{sayOverlay('正在申请上传权限…');const category=$('overlayCategory').value;const j=await api('/overlay-upload-url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category,filename:f.name,contentType:f.type||'application/octet-stream'})});sayOverlay('正在上传 '+f.name+'…');const r=await fetch(j.uploadURL,{method:'PUT',headers:{'Content-Type':j.contentType||f.type||'application/octet-stream'},body:f,credentials:'omit'});if(!r.ok)throw Error('OSS 上传失败：HTTP '+r.status);sayOverlay('上传成功：'+f.name);await refreshCloud()}catch(err){sayOverlay('上传失败：'+err.message)}finally{e.target.value=''}};
   }
