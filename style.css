@@ -1260,3 +1260,99 @@ body.loginMode #loginBackdrop:after{
   border-radius:50%;background:transparent;transform:none;
  }
 }
+
+
+/* V2.1.7 — true viewport-centered brand slogan; metadata grouped with right actions */
+@media (min-width:1200px){
+ body:not(.loginMode)>main>header.wattHeader{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  align-items:center;
+  column-gap:14px;
+  padding:12px 28px 12px 18px;
+ }
+ body:not(.loginMode) header.wattHeader .brand{
+  grid-column:1;grid-row:1;
+  justify-self:start;
+  padding-left:8px;
+  min-width:0;
+  position:relative;z-index:2;
+ }
+ body:not(.loginMode) header.wattHeader .headerMeta{
+  grid-column:2;grid-row:1;
+  justify-self:end;
+  display:flex!important;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  min-width:0;
+  padding:0 12px 0 14px;
+  border-left:1px solid rgba(131,154,196,.2);
+  position:relative;z-index:2;
+ }
+ body:not(.loginMode) header.wattHeader .headerContact{
+  min-width:0;padding:0;margin:0;border:0;gap:3px;
+  transform:none;white-space:nowrap;
+ }
+ body:not(.loginMode) header.wattHeader .headerContact span{font-size:8px;letter-spacing:.8px}
+ body:not(.loginMode) header.wattHeader .headerContact strong{font-size:11px;letter-spacing:0}
+ body:not(.loginMode) header.wattHeader .headerIdentity{
+  min-width:0;padding:0 0 0 12px;border-left:1px solid rgba(131,154,196,.2);
+  gap:3px;
+ }
+ body:not(.loginMode) header.wattHeader .headerIdentity strong{font-size:10px}
+ body:not(.loginMode) header.wattHeader .headerIdentity p{font-size:9px}
+ body:not(.loginMode) header.wattHeader .slogan{
+  position:absolute!important;
+  left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(46vw,860px)!important;
+  min-width:520px;max-width:860px;
+  min-height:82px;
+  margin:0;padding:10px 22px;
+  z-index:1;
+ }
+ body:not(.loginMode) header.wattHeader .sloganMain{font-size:clamp(28px,2.05vw,39px)}
+ body:not(.loginMode) header.wattHeader #logout{
+  grid-column:3;grid-row:1;
+  justify-self:end;
+  width:32px;height:32px;padding:0;
+  display:grid;place-items:center;
+  border-radius:50%;font-size:0;line-height:0;
+  position:relative;z-index:2;
+ }
+ body:not(.loginMode) header.wattHeader #logout svg{
+  width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+ }
+ body:not(.loginMode) header.wattHeader .themeToggle{
+  grid-column:4;grid-row:1;
+  justify-self:end;
+  width:32px;height:32px;min-width:32px;
+  position:relative;z-index:2;
+ }
+}
+@media (min-width:1200px) and (max-width:1449px){
+ body:not(.loginMode) header.wattHeader .slogan{width:40vw!important;min-width:440px}
+ body:not(.loginMode) header.wattHeader .sloganMain{font-size:clamp(24px,2vw,30px)}
+ body:not(.loginMode) header.wattHeader .headerMeta{gap:8px;padding-left:10px}
+ body:not(.loginMode) header.wattHeader .headerIdentity{display:none!important}
+}
+@media (max-width:1199px){
+ body:not(.loginMode)>main>header.wattHeader{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-rows:auto auto;
+  align-items:center;
+  gap:8px 12px;
+ }
+ body:not(.loginMode) header.wattHeader .brand{grid-column:1;grid-row:1;padding-left:4px}
+ body:not(.loginMode) header.wattHeader .headerMeta{grid-column:2;grid-row:1;display:flex;gap:8px;padding:0;border:0}
+ body:not(.loginMode) header.wattHeader .slogan{
+  position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+  grid-column:1/-1;grid-row:2;width:100%!important;min-width:0;min-height:62px;
+ }
+ body:not(.loginMode) header.wattHeader #logout{grid-column:3;grid-row:1}
+ body:not(.loginMode) header.wattHeader .themeToggle{grid-column:4;grid-row:1}
+}
