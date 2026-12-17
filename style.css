@@ -1356,3 +1356,30 @@ body.loginMode #loginBackdrop:after{
  body:not(.loginMode) header.wattHeader #logout{grid-column:3;grid-row:1}
  body:not(.loginMode) header.wattHeader .themeToggle{grid-column:4;grid-row:1}
 }
+
+
+/* V2.1.8 — keep the centered slogan fully inside the dark header band */
+@media (min-width:1200px){
+ body:not(.loginMode)>main>header.wattHeader{
+  box-sizing:border-box;
+  height:100px;
+  min-height:100px;
+  padding-top:6px;
+  padding-bottom:6px;
+ }
+ body:not(.loginMode) header.wattHeader .slogan{
+  box-sizing:border-box!important;
+  height:88px!important;
+  min-height:0!important;
+  max-height:88px!important;
+  padding:7px 20px!important;
+  overflow:hidden;
+ }
+ body:not(.loginMode) header.wattHeader .sloganMain{
+  line-height:1.08;
+ }
+ body:not(.loginMode) header.wattHeader .slogan small{
+  margin-top:4px;
+  line-height:1.1;
+ }
+}
