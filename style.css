@@ -845,3 +845,25 @@ body:not(.loginMode) #musicWave{
 :root[data-theme="light"] body:not(.loginMode) .matrixLocalColumn #matrixDrop{
  background:rgba(72,125,211,.045);border-color:#9db5dc;
 }
+
+/* V2.1.1 — compact voice workspace */
+.voiceWorkspace{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.55fr);gap:16px;align-items:start}
+.voiceInputColumn,.voiceEditColumn{min-width:0}
+.voiceInputColumn{padding:14px;border:1px solid var(--watt-line);border-radius:12px;background:var(--watt-panel-raised)}
+.voiceWorkspace h3{margin:0 0 12px;font-size:16px}
+.voiceInputColumn audio,.voiceInputColumn input[type=file]{width:100%;max-width:100%;box-sizing:border-box}
+.voiceInputColumn .voiceTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.voiceInputColumn .voiceTools>label{flex:1 1 100%;order:-1}
+.voiceInputColumn details{padding:12px!important;margin:12px 0 0}
+.voiceInputColumn .aiGrid{grid-template-columns:minmax(0,1fr)}
+.voiceInputColumn pre{overflow-wrap:anywhere;white-space:pre-wrap}
+.voiceEditColumn #voiceWave{width:100%;height:130px!important;display:block;cursor:crosshair;background:#081322!important}
+.voiceEditColumn #voicePreview{min-height:24px;margin:8px 0}
+.voiceEditColumn #cueCount{margin:8px 0}
+.voiceEditColumn .cueScroll{max-height:520px;overflow:auto}
+.voiceEditColumn table{min-width:650px}
+.voiceEditColumn td input{width:82px;max-width:100%}
+.voiceEditColumn td textarea{min-width:140px;width:100%;box-sizing:border-box}
+.voiceEditColumn td button{padding:7px 8px!important;font-size:12px}
+@media(max-width:1050px){.voiceWorkspace{grid-template-columns:minmax(220px,.72fr) minmax(0,1.45fr);gap:12px}}
+@media(max-width:760px){.voiceWorkspace{grid-template-columns:1fr}}
