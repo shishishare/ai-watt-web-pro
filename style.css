@@ -189,3 +189,13 @@ body.loginMode #message{width:min(430px,calc(100vw - 32px));margin:10px 5vw 0 au
  body.loginMode #login{margin:auto auto 8vh;padding:25px 22px}
  body.loginMode #login h2{font-size:23px}
 }
+
+
+/* V2.0.4 login glass panel: lighter and more transparent */
+body.loginMode #login{
+  background:linear-gradient(145deg,rgba(28,42,68,.62),rgba(22,32,54,.52));
+  border-color:rgba(205,220,255,.30);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 22px 70px rgba(0,0,0,.24);
+}
