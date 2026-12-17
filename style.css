@@ -1165,7 +1165,7 @@ body.loginMode #loginBackdrop:after{
 
 
 /* V2.1.6 — balanced header hierarchy and compact action icons */
-@media(min-width:981px){
+@media(min-width:1450px){
  body:not(.loginMode)>main>header.wattHeader{
   width:calc(100% + 56px);
   margin-left:-28px;
@@ -1195,7 +1195,7 @@ body.loginMode #loginBackdrop:after{
  body:not(.loginMode) header.wattHeader .sloganMain{font-size:clamp(29px,2.15vw,39px);letter-spacing:1.8px}
  body:not(.loginMode) header.wattHeader .slogan small{font-size:10px;letter-spacing:3px}
  body:not(.loginMode) header.wattHeader #logout{
-  width:38px;height:38px;padding:0;display:grid;place-items:center;
+  width:32px;height:32px;padding:0;display:grid;place-items:center;
   border-radius:50%;font-size:0;line-height:0;
   color:#cbd9f7;background:linear-gradient(145deg,#1b2b45,#17253a);
   border:1px solid rgba(122,151,208,.3);
@@ -1206,10 +1206,10 @@ body.loginMode #loginBackdrop:after{
  }
  body:not(.loginMode) header.wattHeader #logout:hover{border-color:#8ba5ee;background:#24395d}
  body:not(.loginMode) header.wattHeader .themeToggle{
-  width:38px;height:38px;min-width:38px;padding:0;border-radius:50%;
+  width:32px;height:32px;min-width:32px;padding:0;border-radius:50%;
  }
  body:not(.loginMode) header.wattHeader .themeToggle span{
-  position:relative;display:block;width:17px;height:17px;font-size:0;line-height:0;
+  position:relative;display:block;width:15px;height:15px;font-size:0;line-height:0;
  }
  body:not(.loginMode) header.wattHeader .themeToggle span::before{
   content:"";position:absolute;inset:0;border-radius:50%;
@@ -1217,7 +1217,7 @@ body.loginMode #loginBackdrop:after{
   box-shadow:0 0 8px rgba(183,203,255,.22);
  }
  body:not(.loginMode) header.wattHeader .themeToggle span::after{
-  content:"";position:absolute;width:14px;height:16px;left:-3px;top:-1px;
+  content:"";position:absolute;width:13px;height:15px;left:-3px;top:-1px;
   border-radius:50%;background:#17243a;
   transform:rotate(-13deg);
  }
@@ -1228,7 +1228,7 @@ body.loginMode #loginBackdrop:after{
   color:#566b91;background:linear-gradient(145deg,#fff,#eaf0ff);border-color:#cbd6eb;
  }
 }
-@media(min-width:981px){
+@media(min-width:1450px){
  body:not(.loginMode)>main>header.wattHeader:not(.authenticated){
   grid-template-columns:minmax(300px,0.92fr) minmax(250px,0.72fr) minmax(500px,1.55fr) 38px;
  }
@@ -1247,4 +1247,16 @@ body.loginMode #loginBackdrop:after{
  body:not(.loginMode)>main>header.wattHeader .themeToggle span{font-size:0;width:16px;height:16px;position:relative}
  body:not(.loginMode)>main>header.wattHeader .themeToggle span:before{content:"";position:absolute;inset:0;border-radius:50%;background:#dce7ff}
  body:not(.loginMode)>main>header.wattHeader .themeToggle span:after{content:"";position:absolute;left:-3px;top:-1px;width:13px;height:15px;border-radius:50%;background:#17243a}
+}
+
+/* Light-mode action mark: a warm sun; dark-mode mark remains a waxing moon. */
+@media(min-width:1450px){
+ body:not(.loginMode) header.wattHeader .themeToggle:not(.is-dark) span::before{
+  background:radial-gradient(circle,#ffd987 0 38%,transparent 42%);
+  box-shadow:0 0 8px rgba(255,205,112,.32);
+ }
+ body:not(.loginMode) header.wattHeader .themeToggle:not(.is-dark) span::after{
+  left:-2px;top:-2px;width:19px;height:19px;border:1.3px solid #ffd987;
+  border-radius:50%;background:transparent;transform:none;
+ }
 }
