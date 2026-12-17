@@ -29,3 +29,163 @@ header .brand h1{font-size:clamp(15px,1.25vw,21px);line-height:1.3}header .sloga
 @keyframes flowDown{to{background-position:0 28px}}
 @media(prefers-reduced-motion:reduce){.rail #pipeline:before{animation:none}}
 #onlineMusic{border:1px solid var(--line,#465365);border-radius:10px;padding:14px;margin-bottom:16px} .libraryHeader,.libraryCategories,.libraryTrack{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.libraryHeader{justify-content:space-between}.libraryCategories{margin:12px 0}.libraryCategories button{flex:1;min-width:120px}.libraryCategories button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.libraryTrack{padding:8px 0;border-bottom:1px solid var(--line,#465365)}.libraryTrack span{flex:1;overflow-wrap:anywhere}#libraryTracks{max-height:260px;overflow:auto}#libraryPreview{width:100%;margin-top:10px}#libraryShare{color:var(--accent)}
+
+
+/* V2.0.3 unified WATT workstation UI — visual-only layer */
+:root{
+  --bg:#090d16;--panel:#111827;--panel-2:#151e30;--text:#eaf0ff;--muted:#93a3bd;
+  --line:#283650;--accent:#5b8cff;--glow:#9877ff;--cyan:#54d7e8;
+  --surface-shadow:0 18px 48px rgba(0,0,0,.24);
+}
+:root[data-theme=light]{
+  --bg:#eef2fa;--panel:#fff;--panel-2:#f6f8fd;--text:#17233a;--muted:#63718b;
+  --line:#dce3f0;--accent:#426fe0;--glow:#8060d8;--cyan:#168da8;
+}
+body{background:radial-gradient(ellipse at 12% -8%,rgba(68,104,205,.17),transparent 38%),radial-gradient(ellipse at 95% 12%,rgba(127,88,220,.12),transparent 34%),var(--bg);color:var(--text)}
+body:not(.loginMode) main{max-width:none;width:100%;height:100dvh;min-height:620px;padding:0;display:flex;flex-direction:column;gap:0}
+body:not(.loginMode)>main>header{
+  position:relative;z-index:20;flex:none;min-height:76px;padding:12px 26px;
+  background:rgba(12,18,31,.94);border:0;border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px rgba(0,0,0,.16);backdrop-filter:blur(18px)
+}
+:root[data-theme=light] body:not(.loginMode)>main>header{background:rgba(255,255,255,.94)}
+body:not(.loginMode) header .brand{gap:13px}
+body:not(.loginMode) header .brandmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#6da8ff,#8c69ec);color:#fff;box-shadow:0 8px 24px rgba(91,140,255,.28)}
+body:not(.loginMode) header .brand h1{font-size:18px;letter-spacing:.2px;font-weight:760}
+body:not(.loginMode) header .brand small{display:block;margin-top:4px;font-size:10px;letter-spacing:2px;color:var(--muted)}
+body:not(.loginMode) header .account{padding:0 18px;border:0;background:transparent;box-shadow:none;gap:16px}
+body:not(.loginMode) header .account>div:first-child{min-width:140px}
+body:not(.loginMode) header #identity{font-size:13px;color:var(--text)}
+body:not(.loginMode) header #entitlement{font-size:11px;color:var(--muted)}
+body:not(.loginMode) header .slogan{font-size:14px;color:#dce7ff}
+body:not(.loginMode) header .slogan small{display:block;font-size:8px;letter-spacing:2px;margin-top:4px;color:var(--muted)}
+body:not(.loginMode) header #theme{min-width:112px;background:var(--panel-2);border-color:var(--line);font-size:12px}
+body:not(.loginMode) #workspace{flex:1;min-height:0;display:block}
+body:not(.loginMode) .workbench{
+  height:100%;min-height:0;display:grid;grid-template-columns:252px minmax(0,1fr);
+  gap:0;align-items:stretch
+}
+body:not(.loginMode) .rail{
+  position:relative;min-height:0;overflow-y:auto;overflow-x:hidden;padding:22px 16px 16px;
+  background:linear-gradient(180deg,rgba(20,30,49,.98),rgba(12,19,32,.98));
+  border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:8px 0 30px rgba(0,0,0,.12)
+}
+:root[data-theme=light] body:not(.loginMode) .rail{background:linear-gradient(180deg,#fff,#f3f6fc)}
+body:not(.loginMode) .railTitle{font-size:10px;letter-spacing:2px;color:#8ea5cb;padding:0 10px 15px;border-bottom:1px solid var(--line)}
+body:not(.loginMode) .railTitle span{float:right;color:var(--cyan);letter-spacing:0}
+body:not(.loginMode) .rail #pipeline{
+  display:flex;flex-direction:column;gap:9px;padding:16px 0 18px 0;
+  position:relative;min-height:0;background:transparent
+}
+body:not(.loginMode) .rail #pipeline:before{display:none}
+body:not(.loginMode) .rail #pipeline button{
+  flex:none;min-height:76px;width:100%;padding:13px 14px 15px 17px;
+  display:block;text-align:left;overflow:hidden;border:1px solid #2a3955;border-radius:12px;
+  background:linear-gradient(135deg,rgba(29,42,67,.88),rgba(18,27,44,.92));
+  color:#e9f0ff;box-shadow:none;transform:none;transition:all .2s ease
+}
+body:not(.loginMode) .rail #pipeline button:before{display:none}
+body:not(.loginMode) .rail #pipeline button:after{right:12px;bottom:12px;left:auto;top:auto;width:auto;border:0;font-size:10px;color:#8497b7}
+body:not(.loginMode) .rail #pipeline button:hover{border-color:#648df2;background:linear-gradient(135deg,rgba(52,79,132,.42),rgba(30,39,65,.96));transform:translateX(2px);box-shadow:0 8px 24px rgba(40,91,190,.13)}
+body:not(.loginMode) .rail #pipeline button[aria-current=true]{
+  border-color:#6395ff;background:linear-gradient(110deg,rgba(55,103,202,.32),rgba(105,78,190,.17));
+  box-shadow:inset 3px 0 #6b9cff,0 8px 25px rgba(55,103,202,.14)
+}
+body:not(.loginMode) .rail #pipeline button small{margin:7px 0 9px;font-size:11px;color:#9db0d0}
+body:not(.loginMode) .rail #pipeline button progress{height:4px;margin-top:5px;background:#26334c}
+body:not(.loginMode) .railFoot{padding:16px 10px 4px;border-top:1px solid var(--line);font-size:10px;line-height:1.9;letter-spacing:1px;color:#8294b2}
+body:not(.loginMode) .workarea{
+  min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:24px 28px 32px;background:transparent
+}
+body:not(.loginMode) #module{
+  max-width:1500px;min-height:calc(100% - 2px);margin:0 auto;padding:26px 28px;
+  border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(20,29,47,.97),rgba(15,23,38,.98));
+  box-shadow:var(--surface-shadow)
+}
+:root[data-theme=light] body:not(.loginMode) #module{background:linear-gradient(145deg,#fff,#f9faff)}
+body:not(.loginMode) #module>h2,body:not(.loginMode) #heading{font-size:23px;letter-spacing:.2px;font-weight:760}
+body:not(.loginMode) #description{color:var(--muted);font-size:13px;line-height:1.7;margin:7px 0 18px}
+body:not(.loginMode) #module section,body:not(.loginMode) #module details{
+  border-color:var(--line);border-radius:13px;background:rgba(23,34,55,.72);box-shadow:none
+}
+:root[data-theme=light] body:not(.loginMode) #module section,:root[data-theme=light] body:not(.loginMode) #module details{background:#f8faff}
+body:not(.loginMode) #module input,body:not(.loginMode) #module select,body:not(.loginMode) #module textarea{
+  background:rgba(8,14,25,.62);border:1px solid #34435f;border-radius:8px;color:var(--text)
+}
+:root[data-theme=light] body:not(.loginMode) #module input,:root[data-theme=light] body:not(.loginMode) #module select,:root[data-theme=light] body:not(.loginMode) #module textarea{background:#fff;border-color:#d6deed}
+body:not(.loginMode) #module button{
+  border:1px solid #3a4c70;border-radius:8px;background:linear-gradient(180deg,#1c2a45,#172239);
+  color:#eaf1ff;padding:9px 13px
+}
+body:not(.loginMode) #module button:hover:not(:disabled){border-color:#7098ff;background:linear-gradient(180deg,#263d68,#1b2d50);box-shadow:0 5px 18px rgba(71,112,211,.18)}
+body:not(.loginMode) #module #prodStart,body:not(.loginMode) #module #autoShots,body:not(.loginMode) #module #optimizeAI,body:not(.loginMode) #module #voiceASR{
+  border:0;background:linear-gradient(110deg,#347de9,#795be0);color:#fff
+}
+body:not(.loginMode) #module table{border-color:var(--line)}
+body:not(.loginMode) #module th{background:rgba(55,78,119,.3);color:#b9c9e6}
+body:not(.loginMode) #module td{border-color:var(--line)}
+body:not(.loginMode) .environment{max-width:1500px;margin:14px auto 0;border-radius:12px;background:var(--panel);border-color:var(--line)}
+body:not(.loginMode) .runBoard{border:1px solid var(--line);background:rgba(11,18,31,.72)}
+body:not(.loginMode) .studioHero{border-radius:12px;border:1px solid rgba(91,140,255,.25);background:linear-gradient(110deg,rgba(55,125,233,.16),rgba(121,91,224,.12))}
+body:not(.loginMode) .dropZone,body:not(.loginMode) #matrixDrop{border-radius:12px}
+@media(max-width:900px){
+  body:not(.loginMode)>main>header{padding:10px 14px;flex-wrap:wrap}
+  body:not(.loginMode) .workbench{grid-template-columns:205px minmax(0,1fr)}
+  body:not(.loginMode) .workarea{padding:16px}
+  body:not(.loginMode) #module{padding:18px}
+  body:not(.loginMode) header .slogan{display:none}
+}
+@media(max-width:650px){
+  body:not(.loginMode) main{height:auto;min-height:100dvh;overflow:visible}
+  body:not(.loginMode) .workbench{height:auto;display:flex;flex-direction:column}
+  body:not(.loginMode) .rail{padding:12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  body:not(.loginMode) .rail #pipeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body:not(.loginMode) .rail #pipeline button{min-height:72px}
+  body:not(.loginMode) .railFoot{display:none}
+  body:not(.loginMode) .workarea{overflow:visible;padding:12px}
+  body:not(.loginMode) #module{min-height:0;padding:15px}
+  body:not(.loginMode) header .brand h1{font-size:14px}
+  body:not(.loginMode) header .brand small{font-size:8px}
+  body:not(.loginMode) header .brandmark{width:38px;height:38px}
+}
+/* Login: cinematic background + compact glass panel */
+#loginBackdrop{z-index:-1;background:#080d18}
+body.loginMode #loginBackdrop{display:block;position:fixed;inset:0;overflow:hidden}
+body.loginMode #loginBackdrop:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,10,20,.25),rgba(5,10,20,.52) 48%,rgba(5,10,20,.76)),
+             linear-gradient(0deg,rgba(5,10,20,.48),transparent 42%,rgba(5,10,20,.18))
+}
+body.loginMode #loginBackdrop>div{background-size:cover;background-position:center center;transform:scale(1.015);filter:saturate(1.04);transition:opacity 1.1s ease}
+body.loginMode>main{min-height:100dvh;max-width:none;width:100%;padding:22px 4vw;display:flex;flex-direction:column}
+body.loginMode>main>header{
+  flex:none;display:flex;align-items:center;gap:20px;padding:15px 20px;
+  border:1px solid rgba(190,210,255,.16);border-radius:15px;
+  background:rgba(8,14,27,.55);backdrop-filter:blur(18px);box-shadow:0 12px 42px rgba(0,0,0,.16)
+}
+body.loginMode>main>header .brand h1{font-size:clamp(16px,1.5vw,22px);color:#f3f6ff}
+body.loginMode>main>header .brand small{color:#b8c7e5;letter-spacing:2px}
+body.loginMode>main>header #theme{margin-left:auto;background:rgba(9,17,32,.7);border-color:rgba(195,211,255,.25);color:#f2f5ff}
+body.loginMode #login{
+  width:min(430px,calc(100vw - 32px));max-width:430px;margin:auto 5vw auto auto;
+  padding:34px 36px;border:1px solid rgba(194,211,255,.22);border-radius:20px;
+  background:linear-gradient(145deg,rgba(13,21,39,.86),rgba(12,18,32,.76));
+  backdrop-filter:blur(22px);box-shadow:0 28px 90px rgba(0,0,0,.38);color:#f3f6ff
+}
+body.loginMode #login h2{font-size:27px;margin:0 0 25px;letter-spacing:1px}
+body.loginMode #login label{font-size:12px;color:#c2cee5;margin:17px 0}
+body.loginMode #login input{
+  width:100%;height:48px;margin-top:8px;padding:0 14px;border-radius:9px;
+  border:1px solid rgba(178,199,239,.25);background:rgba(5,12,25,.55);color:#fff
+}
+body.loginMode #login input:focus{outline:0;border-color:#7ba4ff;box-shadow:0 0 0 3px rgba(91,140,255,.17)}
+body.loginMode #submit{height:48px;margin-top:10px;border:0;border-radius:9px;background:linear-gradient(110deg,#397fe9,#805de3);font-weight:750;letter-spacing:2px;box-shadow:0 10px 25px rgba(67,105,215,.25)}
+body.loginMode #login .muted{font-size:11px;line-height:1.7;color:#aab9d5;margin-top:18px}
+body.loginMode #message{width:min(430px,calc(100vw - 32px));margin:10px 5vw 0 auto;color:#dce8ff;text-shadow:0 2px 8px #000}
+@media(max-width:650px){
+ body.loginMode>main{padding:12px}
+ body.loginMode>main>header{padding:12px}
+ body.loginMode #login{margin:auto auto 8vh;padding:25px 22px}
+ body.loginMode #login h2{font-size:23px}
+}
