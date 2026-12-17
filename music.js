@@ -20,7 +20,8 @@ $('musicAnalyze').onclick=()=>analyze();$('autoShots').onclick=()=>{const n=Numb
   {main:'#8b73ff',glow:'#7354ff',soft:'rgba(139,115,255,.10)'}
  ];
  const ranges=shots.length?shots.map(s=>({start:points[s.a]?.t??0,end:points[s.b]?.t??d})):
-  Array.from({length:4},(_,i)=>({start:d*i/4,end:d*(i+1)/4}));
+  (points.length>1?points.slice(0,-1).map((p,i)=>({start:p.t,end:points[i+1].t})):
+   Array.from({length:4},(_,i)=>({start:d*i/4,end:d*(i+1)/4})));
  const zoneAt=t=>{
   const i=ranges.findIndex((r,j)=>t>=r.start&&(t<r.end||(j===ranges.length-1&&t<=r.end)));
   return palette[(i<0?Math.min(palette.length-1,Math.floor(t/d*4)):i)%palette.length];
@@ -71,8 +72,8 @@ $('musicAnalyze').onclick=()=>analyze();$('autoShots').onclick=()=>{const n=Numb
   if(i===0)return;
   const x=r.start/d*width,p=palette[i%palette.length];
   ctx.save();ctx.strokeStyle=p.main;ctx.globalAlpha=.65;ctx.shadowColor=p.glow;ctx.shadowBlur=9;
-  ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-12);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle=p.main;ctx.shadowBlur=0;ctx.fillText('ZONE '+String(i+1).padStart(2,'0'),x+7,14);ctx.restore();
+  ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(x,36);ctx.lineTo(x,h-12);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=p.main;ctx.shadowBlur=0;ctx.fillText('ZONE '+String(i+1).padStart(2,'0'),x+7,43);ctx.restore();
  });
  ctx.font='11px system-ui,sans-serif';ctx.textBaseline='alphabetic';
  points.forEach((p,i)=>{
