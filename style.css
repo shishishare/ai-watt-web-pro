@@ -752,3 +752,26 @@ body:not(.loginMode) .environment{
   body:not(.loginMode) .rail #pipeline{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   body:not(.loginMode) .workarea{padding:10px !important}
 }
+
+
+/* V2.0.9 — multizone neon audio waveform */
+body:not(.loginMode) #musicScroll{
+ background:#081322 !important;
+ border:1px solid rgba(102,145,211,.28) !important;
+ border-radius:12px !important;
+ box-shadow:inset 0 0 28px rgba(27,73,131,.16),0 8px 24px rgba(0,0,0,.12) !important;
+ overflow-x:auto !important;
+ scrollbar-color:#344d70 #0b1728;
+}
+body:not(.loginMode) #musicWave{
+ display:block;
+ height:180px !important;
+ min-height:180px;
+ background:linear-gradient(180deg,#081322,#0d1b2d 52%,#091525) !important;
+ border-radius:11px;
+ cursor:crosshair;
+}
+:root[data-theme="light"] body:not(.loginMode) #musicScroll{
+ background:#081322 !important;
+ border-color:rgba(102,145,211,.32) !important;
+}
