@@ -1,0 +1,82 @@
+name: WATT China OSS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: watt-web-pro-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'shishishare/ai-watt-web-pro' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check application
+        run: |
+          for file in *.js; do node --check "$file"; done
+          test -f .watt-release-only
+      - name: Install OSS SDK
+        run: |
+          python3 -m venv "$RUNNER_TEMP/watt"
+          "$RUNNER_TEMP/watt/bin/pip" install -q oss2==2.19.1
+      - name: Publish static assets and switch index last
+        run: |
+          "$RUNNER_TEMP/watt/bin/python" -I - <<'PY'
+          import base64, json, mimetypes, os, re, time
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode
+          from urllib.error import HTTPError
+          import oss2
+          html = Path('index.html').read_text()
+          files = re.findall(r'(?:src|href)="([\w.-]+\.(?:js|css))(?:\?[^"]*)?"', html)
+          assert 'produce.js' in files and 'style.css' in files
+          files += ['compat-worker.js','music-worker.js','login-backgrounds.json']
+          files += json.loads(Path('login-backgrounds.json').read_text())
+          files = sorted(set(files)) + ['index.html']
+          for f in files:
+              assert re.fullmatch(r'[\w.-]+\.(js|css|html|json|png|jpg|webp)', f)
+              assert Path(f).is_file() and not Path(f).is_symlink() and Path(f).stat().st_size
+          env = os.environ
+          url = env['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=sts.aliyuncs.com'
+          request = Request(url, headers={'Authorization':'Bearer '+env['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          jwt = json.load(urlopen(request, timeout=30))['value']
+          print('::add-mask::'+jwt, flush=True)
+          claims = json.loads(base64.urlsafe_b64decode(jwt.split('.')[1]+'==='))
+          print('GitHub subject:', claims['sub'], flush=True)
+          arn = 'acs:ram::1067571939417550:'
+          params = dict(Timestamp=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                        SignatureNonce=os.urandom(16).hex(), Action='AssumeRoleWithOIDC', Version='2015-04-01', Format='JSON',
+                        RoleArn=arn+'role/wattgithubdeployrole', RoleSessionName='watt-'+env['GITHUB_RUN_ID'],
+                        OIDCProviderArn=arn+'oidc-provider/GitHubWattDeploy', OIDCToken=jwt, DurationSeconds=1800)
+          try:
+              data = json.load(urlopen('https://sts.aliyuncs.com/', urlencode(params).encode(), timeout=45))
+          except HTTPError as err:
+              detail = json.loads(err.read())
+              raise SystemExit('STS: '+str(detail.get('Code'))+' RequestId: '+str(detail.get('RequestId')))
+          c = data['Credentials']
+          for k in ('AccessKeyId','AccessKeySecret','SecurityToken'):
+              print('::add-mask::'+c[k], flush=True)
+          auth = oss2.StsAuth(c['AccessKeyId'], c['AccessKeySecret'], c['SecurityToken'], auth_version='v4')
+          bucket = oss2.Bucket(auth,'https://oss-cn-beijing.aliyuncs.com','watt-web-pro', region='cn-beijing')
+          for f in files:
+              headers = {'Content-Type':mimetypes.guess_type(f)[0] or 'application/octet-stream',
+                         'Cache-Control':'no-cache','x-oss-meta-git-sha':env['GITHUB_SHA']}
+              for n in range(3):
+                  try:
+                      result = bucket.put_object(f,Path(f).read_bytes(),headers=headers)
+                      assert result.status == 200
+                      print('Uploaded', f, result.status)
+                      break
+                  except oss2.exceptions.OssError as e:
+                      if n==2 or e.status in (400,403,404):
+                          raise SystemExit(f'OSS {f}: {e.status} {e.code} {e.request_id}')
+                      time.sleep(2**n)
+          PY
